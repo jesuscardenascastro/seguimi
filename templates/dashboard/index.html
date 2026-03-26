@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Principal{% endblock %}
+
+{% block content %}
+<div class="flex">
+    {% include "partials/sidebar.html" %}
+    
+    <main class="ml-64 flex-1 p-8">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6">Dashboard Principal</h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% if session.permisos.reporte1 %}
+                <a href="{{ url_for('dashboard.reporte1') }}" class="bg-blue-500 hover:bg-blue-600 text-white rounded-lg p-6 transform transition hover:scale-105">
+                    <h2 class="text-xl font-bold mb-2">Maestro de Personal</h2>
+                    <p class="text-sm opacity-90">Dashboard del maestro de personal regional actual</p>
+                </a>
+                {% endif %}
+                
+                {% if session.permisos.reporte2 %}
+                <a href="{{ url_for('dashboard.reporte2') }}" class="bg-green-500 hover:bg-green-600 text-white rounded-lg p-6 transform transition hover:scale-105">
+                    <h2 class="text-xl font-bold mb-2">Ejecución Presupuestal</h2>
+                    <p class="text-sm opacity-90">Dashboard de ejecución presupuestal - 2026</p>
+                </a>
+                {% endif %}
+                
+                {% if session.permisos.dashboard1 %}
+                <a href="{{ url_for('dashboard.dashboard1') }}" class="bg-purple-500 hover:bg-purple-600 text-white rounded-lg p-6 transform transition hover:scale-105">
+                    <h2 class="text-xl font-bold mb-2">Dashboard 1</h2>
+                    <p class="text-sm opacity-90">Métricas y estadísticas</p>
+                </a>
+                {% endif %}
+                
+                {% if session.permisos.mapa1 %}
+                <a href="{{ url_for('dashboard.mapa1') }}" class="bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg p-6 transform transition hover:scale-105">
+                    <h2 class="text-xl font-bold mb-2">Mapa 1</h2>
+                    <p class="text-sm opacity-90">Mapa de ubicaciones</p>
+                </a>
+                {% endif %}
+                
+                {% if session.permisos.mapa2 %}
+                <a href="{{ url_for('dashboard.mapa2') }}" class="bg-red-500 hover:bg-red-600 text-white rounded-lg p-6 transform transition hover:scale-105">
+                    <h2 class="text-xl font-bold mb-2">Mapa 2</h2>
+                    <p class="text-sm opacity-90">Mapa de calor</p>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

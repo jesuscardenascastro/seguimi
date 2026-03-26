@@ -1,0 +1,55 @@
+<aside class="w-64 bg-gradient-to-b from-gray-800 to-gray-900 text-white h-screen fixed left-0 top-0 overflow-y-auto">
+    <div class="p-6">
+        <h2 class="text-2xl font-bold mb-2">Sistema</h2>
+        <p class="text-sm text-gray-400 mb-6">Bienvenido, {{ session.user_name }}</p>
+        
+        <nav class="space-y-2">
+            <a href="{{ url_for('dashboard.index') }}" 
+               class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 {% if request.endpoint == 'dashboard.index' %}bg-gray-700{% endif %}">
+                🏠 Dashboard Principal
+            </a>
+            
+            {% if session.permisos.reporte1 %}
+            <a href="{{ url_for('dashboard.reporte1') }}" 
+               class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 {% if request.endpoint == 'dashboard.reporte1' %}bg-gray-700{% endif %}">
+                📊 Maestro de Personal
+            </a>
+            {% endif %}
+            
+            {% if session.permisos.reporte2 %}
+            <a href="{{ url_for('dashboard.reporte2') }}" 
+               class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 {% if request.endpoint == 'dashboard.reporte2' %}bg-gray-700{% endif %}">
+                📈 Ejecución Presupuestal
+            </a>
+            {% endif %}
+            
+            {% if session.permisos.dashboard1 %}
+            <a href="{{ url_for('dashboard.dashboard1') }}" 
+               class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 {% if request.endpoint == 'dashboard.dashboard1' %}bg-gray-700{% endif %}">
+                📉 Dashboard 1
+            </a>
+            {% endif %}
+            
+            {% if session.permisos.mapa1 %}
+            <a href="{{ url_for('dashboard.mapa1') }}" 
+               class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 {% if request.endpoint == 'dashboard.mapa1' %}bg-gray-700{% endif %}">
+                🗺️ Mapa 1
+            </a>
+            {% endif %}
+            
+            {% if session.permisos.mapa2 %}
+            <a href="{{ url_for('dashboard.mapa2') }}" 
+               class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 {% if request.endpoint == 'dashboard.mapa2' %}bg-gray-700{% endif %}">
+                🗺️ Mapa 2
+            </a>
+            {% endif %}
+            
+            <hr class="my-4 border-gray-700">
+            
+            <a href="{{ url_for('auth.logout') }}" 
+               class="block py-2.5 px-4 rounded transition duration-200 hover:bg-red-600 text-red-400 hover:text-white">
+                🚪 Cerrar Sesión
+            </a>
+        </nav>
+    </div>
+</aside>

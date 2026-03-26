@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Mapa{% endblock %}
+
+{% block content %}
+<div class="flex">
+    {% include "partials/sidebar.html" %}
+    
+    <main class="ml-64 flex-1 p-8">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6">Mapa</h1>
+            
+            <div class="bg-gray-50 rounded-lg p-6">
+                <div><iframe src="https://www.google.com/maps/place/Hospital+Regional+Honorio+Delgado+Espinoza+III-1/@-16.4155518,-71.5355969,17z/data=!3m1!4b1!4m6!3m5!1s0x91424ae4cd919067:0xab84b9bd3dadadb0!8m2!3d-16.415557!4d-71.533022!16s%2Fg%2F11g9nlg8_1?entry=ttu&g_ep=EgoyMDI2MDMxMS4wIKXMDSoASAFQAw%3D%3D" frameborder="0"></iframe></div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

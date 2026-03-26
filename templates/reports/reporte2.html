@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Reporte Ejecución Presupuestal{% endblock %}
+
+{% block content %}
+<div class="flex">
+    {% include "partials/sidebar.html" %}
+    
+    <main class="ml-64 flex-1 p-8">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6">Reporte Ejecución Presupuestal</h1>
+            
+            <div class="bg-gray-50 rounded-lg p-6">
+                <p class="text-gray-600">Ejecución Presupuestal 2026</p>
+                
+                <!-- Aquí iría el contenido específico del reporte -->
+                <div>
+                    <iframe src="https://app.powerbi.com/view?r=eyJrIjoiM2VhMmZkYTMtZDM3ZC00MjM0LTgzZWMtMzA4ODI0NGMxNTJmIiwidCI6IjA3MTgyODY5LTBlMDItNGY5My04OGExLTExOWUyYTUzOTg3YyIsImMiOjR9" frameborder="0" width=100% height=1200></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
